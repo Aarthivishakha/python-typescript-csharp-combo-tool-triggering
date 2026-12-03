@@ -97,7 +97,18 @@
     },
     "security": {
       "secrets": {},
-      "iac": {}
+      "iac": {
+        "folder": "infra/security-fixtures/",
+        "terraform": [
+          "aws_security_group.open_admin: 0.0.0.0/0 on 22 and 3389",
+          "aws_s3_bucket.unencrypted: no encryption",
+          "aws_s3_bucket.public: acl public-read",
+          "aws_s3_bucket_public_access_block.public: all blocks off"
+        ],
+        "kubernetes": [
+          "privileged-pod.yaml: privileged true, runAsUser 0, runAsNonRoot false, allowPrivilegeEscalation true, hostNetwork true"
+        ]
+      }
     },
     "compliance": {}
   }
