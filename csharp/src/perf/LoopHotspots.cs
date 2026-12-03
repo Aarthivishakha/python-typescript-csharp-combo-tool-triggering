@@ -21,7 +21,7 @@ namespace OrderKit.Perf
         public static string BuildReport(int rows)
         {
             string report = "";
-            for (int i = 0; i < rows; i++)
+            for (int i = 0; i < rows; i += 1)
             {
                 var scratch = new long[10_000];
                 report += "row " + i + ": " + scratch.Length + "\n";
