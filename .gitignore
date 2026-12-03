@@ -1,0 +1,15 @@
+# Anchored on purpose: an unanchored "coverage/" once hid a real tool folder.
+node_modules/
+/typescript/dist/
+/typescript/build/
+/typescript/reports/
+/typescript/.nyc_output/
+/typescript/.c8_output/
+/typescript/.stryker-tmp/
+*.tsbuildinfo
+.DS_Store
+bin/
+obj/
+/csharp/reports/
+.vs/
+*.user

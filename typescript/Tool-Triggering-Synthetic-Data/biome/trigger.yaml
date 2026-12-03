@@ -1,0 +1,21 @@
+tool: biome
+label: "biome"
+language: typescript
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS-152"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "Tool-Triggering-Synthetic-Data/"
+pinned-version: "2.5.10"
+config: "biome.json"
+target_files: [packages/domain/src]
+command: "node_modules/.bin/biome check packages/domain/src"
+expects_findings: true
+formatter_command: "node_modules/.bin/biome format packages tests --reporter=json"
+formatter_produces: "reports/biome-format.json"

@@ -1,0 +1,27 @@
+{
+  "repository": "typescript-csharp-combo-tool-triggering",
+  "branch": "TS22_CS_V8",
+  "layout": "ONE project, two languages: a TypeScript client calls the C# ASP.NET Core 8 OrderKit API over REST",
+  "role": "root dataset: covers both languages and the integration",
+  "build": { "entry": "Makefile", "build": "make build", "test": "make test" },
+  "ci": ".github/workflows/ci.yml",
+  "integration": {
+    "direction": "TypeScript -> C#",
+    "transport": "HTTP, JSON",
+    "routes": ["GET /health", "POST /quote", "POST /quote/batch"],
+    "caller": "typescript/services/gateway-service/src/pricing-client.ts",
+    "callee": "csharp/src/Api/Program.cs",
+    "integrationTests": ["integration/ts-to-csharp.test.ts"],
+    "contractTests": ["typescript/tests/pricing-client.spec.ts"]
+  },
+  "languages": {
+    "typescript": { "folder": "typescript", "node": "22", "subDataset": "typescript/dataset.json" },
+    "csharp": { "folder": "csharp", "targetFramework": "net8.0", "sdkPin": "8.0.130", "subDataset": "csharp/dataset.json" }
+  },
+  "note": "The platform's analysis does not read dataset.json; the per-language sub-datasets are read by the tool scripts.",
+  "expectedFindings": {
+    "performance": {},
+    "security": { "secrets": {}, "iac": {} },
+    "compliance": {}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2023"],
+    "rootDir": ".",
+    "outDir": "dist",
+    "strict": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "types": ["node", "mocha", "chai"]
+  },
+  "include": [
+    "packages/domain/src/**/*.ts",
+    "packages/contracts/src/**/*.ts",
+    "services/*/src/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts",
+    "Tool-Triggering-Synthetic-Data/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "build", "reports"]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.10/schema.json",
+  "linter": { "enabled": true, "rules": { "recommended": true } },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "lineWidth": 100,
+    "includes": ["**", "!packages/domain/src/analysis/**"]
+  },
+  "assist": { "enabled": false },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["packages/domain/src/**/*.ts", "tests/**/*.ts", "!**/node_modules", "!**/dist", "!**/build"]
+  }
+}

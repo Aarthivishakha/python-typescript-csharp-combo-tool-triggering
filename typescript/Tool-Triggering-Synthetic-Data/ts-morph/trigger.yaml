@@ -1,0 +1,19 @@
+tool: ts-morph
+label: "ts-morph"
+language: typescript
+node_version: "22"
+typescript_version: "5.9.3"
+branch: "TS-152"
+scenario: "2 - Microservices"
+architecture: "Microservices"
+module: "workspace"
+package_manager: "bun"
+bundler: "esbuild"
+project: packages/domain/package.json
+tests: tests/
+tools_project: "Tool-Triggering-Synthetic-Data/"
+pinned-version: "27.0.2"
+config: "tsconfig.json"
+target_files: [packages/domain/src]
+command: "ts-node 'Tool-Triggering-Synthetic-Data/ts-morph/run_ts_morph.ts'"
+produces: "per-function inventory: name, params, statements, depth"
