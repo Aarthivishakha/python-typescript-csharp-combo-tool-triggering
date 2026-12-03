@@ -4,9 +4,10 @@
   "layout": "ONE project, two languages: a TypeScript client calls the C# ASP.NET Core 8 OrderKit API over REST",
   "role": "root dataset: covers both languages and the integration",
   "build": {
-    "entry": "Makefile",
+    "entry": "GNUmakefile",
     "build": "make build",
-    "test": "make test"
+    "test": "make test",
+    "note": "GNU make reads GNUmakefile by default (make build, make test). It is not named Makefile on purpose: the platform treats a root Makefile as a separate build root (an extra analysis unit and extra tasks)."
   },
   "ci": ".github/workflows/ci.yml",
   "integration": {

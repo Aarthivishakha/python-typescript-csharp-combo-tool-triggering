@@ -1,3 +1,4 @@
+# GNU make reads this file by default: use `make build`, `make test`, ... as usual.
 # One entry point for the whole app: the TypeScript client (typescript/) calls the C# ASP.NET Core 8 API (csharp/).
 # Targets: install build test test-ts test-csharp test-integration serve check clean
 PORT ?= 8081
