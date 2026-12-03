@@ -31,7 +31,7 @@ serve:
 	cd csharp && dotnet run --no-build -c Release --project src/OrderKit.csproj --urls http://127.0.0.1:$(PORT)
 
 check:
-	cd typescript && node_modules/.bin/ts-node "$(TOOLS)/full_check.ts"
+	cd typescript && node_modules/.bin/ts-node "$(TOOLS)/tool_integration.ts" --verify
 
 clean:
 	rm -rf typescript/dist typescript/reports csharp/src/bin csharp/src/obj csharp/tests/OrderKit.Tests/bin csharp/tests/OrderKit.Tests/obj
