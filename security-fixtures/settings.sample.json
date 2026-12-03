@@ -1,0 +1,6 @@
+{
+  "service": "orderkit-sample",
+  "api_password": "fixture-Password-9f8e7d6c5b4a",
+  "jwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmaXh0dXJlIiwibmFtZSI6IkZha2UgVXNlciJ9.c2lnbmF0dXJlLWZpeHR1cmUtb25seQ",
+  "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIBOgIBAAJBAKFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKECAwEAAQ==\n-----END RSA PRIVATE KEY-----"
+}
