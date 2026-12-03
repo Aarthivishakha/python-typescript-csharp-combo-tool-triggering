@@ -1,0 +1,15 @@
+# FIXTURE: deliberately insecure Kubernetes pod for IaC scanners. Never apply.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-privileged
+spec:
+  hostNetwork: true
+  containers:
+    - name: app
+      image: example.invalid/orderkit:latest
+      securityContext:
+        privileged: true
+        runAsUser: 0
+        runAsNonRoot: false
+        allowPrivilegeEscalation: true
