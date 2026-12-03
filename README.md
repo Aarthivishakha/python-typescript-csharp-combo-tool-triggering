@@ -15,7 +15,7 @@ One project, two languages. The TypeScript side calls the C# API over REST in re
 Direction is TypeScript -> C# only. Transport is HTTP/JSON. `400` = body is not JSON;
 `422` = valid JSON, invalid content, body `{ error, problems: [...] }`.
 
-## Commands (root `Makefile`)
+## Commands (root `GNUmakefile`)
 | Command | What it does |
 |---|---|
 | `make install` | `bun install --frozen-lockfile` (typescript) + `dotnet restore` (csharp) |
@@ -32,7 +32,7 @@ Direction is TypeScript -> C# only. Transport is HTTP/JSON. `400` = body is not 
 
 ## Layout
 ```
-Makefile  README.md  dataset.json  integration/  .github/workflows/ci.yml
+GNUmakefile  README.md  dataset.json  integration/  .github/workflows/ci.yml
 typescript/   package.json, services/, packages/, Tool-Triggering-Synthetic-Data/
 csharp/       OrderKit.sln, src/ (Api/, Domain/, Services/ ...), tests/, Tool-Triggering-Synthetic-Data/
 ```
