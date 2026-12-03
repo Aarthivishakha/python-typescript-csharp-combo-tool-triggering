@@ -3,25 +3,102 @@
   "branch": "TS22_CS_V8",
   "layout": "ONE project, two languages: a TypeScript client calls the C# ASP.NET Core 8 OrderKit API over REST",
   "role": "root dataset: covers both languages and the integration",
-  "build": { "entry": "Makefile", "build": "make build", "test": "make test" },
+  "build": {
+    "entry": "Makefile",
+    "build": "make build",
+    "test": "make test"
+  },
   "ci": ".github/workflows/ci.yml",
   "integration": {
     "direction": "TypeScript -> C#",
     "transport": "HTTP, JSON",
-    "routes": ["GET /health", "POST /quote", "POST /quote/batch"],
+    "routes": [
+      "GET /health",
+      "POST /quote",
+      "POST /quote/batch"
+    ],
     "caller": "typescript/services/gateway-service/src/pricing-client.ts",
     "callee": "csharp/src/Api/Program.cs",
-    "integrationTests": ["integration/ts-to-csharp.test.ts"],
-    "contractTests": ["typescript/tests/pricing-client.spec.ts"]
+    "integrationTests": [
+      "integration/ts-to-csharp.test.ts"
+    ],
+    "contractTests": [
+      "typescript/tests/pricing-client.spec.ts"
+    ]
   },
   "languages": {
-    "typescript": { "folder": "typescript", "node": "22", "subDataset": "typescript/dataset.json" },
-    "csharp": { "folder": "csharp", "targetFramework": "net8.0", "sdkPin": "8.0.130", "subDataset": "csharp/dataset.json" }
+    "typescript": {
+      "folder": "typescript",
+      "node": "22",
+      "subDataset": "typescript/dataset.json"
+    },
+    "csharp": {
+      "folder": "csharp",
+      "targetFramework": "net8.0",
+      "sdkPin": "8.0.130",
+      "subDataset": "csharp/dataset.json"
+    }
   },
   "note": "The platform's analysis does not read dataset.json; the per-language sub-datasets are read by the tool scripts.",
   "expectedFindings": {
-    "performance": {},
-    "security": { "secrets": {}, "iac": {} },
+    "performance": {
+      "folders": [
+        "typescript/packages/domain/src/perf/",
+        "csharp/src/perf/"
+      ],
+      "findings": {
+        "nPlusOne": [
+          "typescript/packages/domain/src/perf/n-plus-one.ts",
+          "csharp/src/perf/NPlusOne.cs"
+        ],
+        "nestedLoops(4 levels)": [
+          "typescript/packages/domain/src/perf/nested-loops.ts",
+          "csharp/src/perf/LoopHotspots.cs (CountMatchingCells)"
+        ],
+        "allocationInLoop": [
+          "typescript/packages/domain/src/perf/alloc-in-loop.ts",
+          "csharp/src/perf/LoopHotspots.cs (BuildReport)"
+        ],
+        "sharedStateWithoutLock": [
+          "typescript/packages/domain/src/perf/race-condition.ts",
+          "csharp/src/perf/LoopHotspots.cs (RunWorkers)"
+        ],
+        "highComplexity": [
+          "typescript/packages/domain/src/perf/high-complexity.ts",
+          "csharp/src/perf/ShippingClassifier.cs"
+        ],
+        "circularDependency": [
+          [
+            "typescript/packages/domain/src/perf/circular-a.ts",
+            "typescript/packages/domain/src/perf/circular-b.ts"
+          ],
+          [
+            "csharp/src/perf/CircularAlpha.cs",
+            "csharp/src/perf/CircularBeta.cs"
+          ]
+        ],
+        "unusedImports": [
+          "n-plus-one.ts (os, path)",
+          "nested-loops.ts (fs)",
+          "alloc-in-loop.ts (createHash)",
+          "circular-a.ts (util)",
+          "NPlusOne.cs",
+          "LoopHotspots.cs",
+          "ShippingClassifier.cs",
+          "CircularAlpha.cs"
+        ]
+      },
+      "tests": {
+        "typescript": "typescript/tests/perf-partial.spec.ts",
+        "csharp": "csharp/tests/OrderKit.Tests/PerfPartialTests.cs",
+        "coverage": "partial: n-plus-one, nested-loops, high-complexity covered; alloc-in-loop, race-condition, circular-* not covered"
+      },
+      "churn": "perf files changed in 3 follow-up commits after the initial add"
+    },
+    "security": {
+      "secrets": {},
+      "iac": {}
+    },
     "compliance": {}
   }
 }
