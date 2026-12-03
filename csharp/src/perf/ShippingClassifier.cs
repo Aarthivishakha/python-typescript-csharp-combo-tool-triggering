@@ -28,7 +28,7 @@ namespace OrderKit.Perf
                 if (weight > 20 || insured) return "intl-heavy";
                 return "intl-standard";
             }
-            return "unknown";
+            return "unrecognized-zone";
         }
     }
 }

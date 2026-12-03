@@ -15,5 +15,5 @@ export function classifyShipping(weight: number, zone: string, express: boolean,
     if (weight > 20 || insured) return "intl-heavy";
     return "intl-standard";
   }
-  return "unknown";
+  return "unrecognized-zone";
 }
