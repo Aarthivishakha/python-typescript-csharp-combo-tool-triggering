@@ -120,6 +120,18 @@
       },
       "iac": {}
     },
-    "compliance": {}
+    "compliance": {
+      "ferpaCoppa": {
+        "folders": [
+          "typescript/compliance-fixtures/",
+          "csharp/src/compliance-fixtures/"
+        ],
+        "data": "students.sample.json: 3 fake students (name, email, phone, date_of_birth, student_id, ssn 000-12-34xx)",
+        "piiLogging": [
+          "typescript/compliance-fixtures/pii-logging.ts (4 statements)",
+          "csharp/src/compliance-fixtures/PiiLogging.cs (4 statements)"
+        ]
+      }
+    }
   }
 }
