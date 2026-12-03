@@ -36,7 +36,7 @@ jobs:
       # full_check.ts expects its own standalone repo layout (CI file and .git inside typescript/); not run in the combined layout.
       - run: bash "Tool-Triggering-Synthetic-Data/typescript/run_tsc.sh"
       - run: bash "Tool-Triggering-Synthetic-Data/mocha/run_mocha.sh"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         if: always()
         with: { name: reports-typescript, path: typescript/reports/ }
   csharp:
