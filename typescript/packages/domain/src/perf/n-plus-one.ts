@@ -1,4 +1,4 @@
-// FIXTURE (fake data): N+1 query. One remote call per id inside a loop.
+// FIXTURE (fake data): N+1 query. One remote call per id inside a loop (batch it instead).
 import * as os from "node:os";
 import * as path from "node:path";
 
