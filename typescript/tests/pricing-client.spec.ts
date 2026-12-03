@@ -2,12 +2,17 @@ import { expect } from "chai";
 import http from "node:http";
 import { PricingApiError, PricingClient } from "../services/gateway-service/src/pricing-client";
 
+// mocha provides before/after; vitest (globals: true) provides beforeAll/afterAll. Use whichever exists.
+const g = globalThis as unknown as Record<string, (fn: () => Promise<void>) => void>;
+const setup = g.before ?? g.beforeAll;
+const teardown = g.after ?? g.afterAll;
+
 /** Contract-level test: an in-process stub of the C# API, so the client is tested alone. */
 describe("PricingClient (stubbed C# API)", () => {
   let server: http.Server;
   let client: PricingClient;
 
-  before((done) => {
+  setup(async () => {
     server = http.createServer((req, res) => {
       res.setHeader("content-type", "application/json");
       if (req.url === "/health") return void res.end(JSON.stringify({ status: "ok", service: "orderkit-api" }));
@@ -21,12 +26,12 @@ describe("PricingClient (stubbed C# API)", () => {
         res.end(JSON.stringify({ orderId: "S-1", subtotalCents: 100, totalCents: 350, lineCount: 1, band: "small" }));
       });
     });
-    server.listen(0, "127.0.0.1", () => {
-      client = new PricingClient(`http://127.0.0.1:${(server.address() as { port: number }).port}`);
-      done();
-    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+    client = new PricingClient(`http://127.0.0.1:${(server.address() as { port: number }).port}`);
   });
-  after((done) => void server.close(done));
+  teardown(async () => {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  });
 
   it("reads health", async () => {
     expect((await client.health()).status).to.equal("ok");
