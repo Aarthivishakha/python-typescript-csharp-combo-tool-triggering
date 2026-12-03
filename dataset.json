@@ -103,9 +103,7 @@
           "settings.sample.json"
         ],
         "baseline": ".secrets.baseline",
-        "baselineFindings": 4,
         "baselineApproved": 2,
-        "baselineUnapproved": 2,
         "types": [
           "Basic Auth Credentials",
           "Secret Keyword",
@@ -116,7 +114,14 @@
           "file": "security-fixtures/history-only.env",
           "presentInHead": false,
           "note": "added in one commit, removed in a later one"
-        }
+        },
+        "baselineEntries": 2,
+        "detectedInFixtures": 4,
+        "unapprovedNotInBaseline": [
+          "Secret Keyword (security-fixtures/settings.sample.json)",
+          "Private Key (security-fixtures/settings.sample.json)"
+        ],
+        "note": "The platform treats every entry in .secrets.baseline as approved (it ignores is_secret). The baseline therefore holds only the 2 approved entries (basic-auth URL, JWT); the keyword and private-key secrets are expected as findings."
       },
       "iac": {
         "folder": "infra/security-fixtures/",
@@ -128,6 +133,32 @@
         ],
         "kubernetes": [
           "privileged-pod.yaml: privileged true, runAsUser 0, runAsNonRoot false, allowPrivilegeEscalation true, hostNetwork true"
+        ],
+        "existingInfra": {
+          "csharp/infra/terraform/orderkit-aws.tf": [
+            "0.0.0.0/0 ingress rules and an allow-all network ACL rule",
+            "public-read-write bucket ACL with public access block off",
+            "unencrypted EBS volume, RDS (publicly accessible, storage_encrypted false), SQS/SNS, EC2 root volume",
+            "public load balancer, wildcard IAM policy"
+          ],
+          "csharp/infra/cloudformation/orderkit-aws.yaml": [
+            "PublicRead bucket with PublicAccessBlock off and no default encryption",
+            "open security group"
+          ],
+          "csharp/infra/kubernetes/orderkit-api.yaml": [
+            "Kubernetes workload hardening findings"
+          ],
+          "csharp/infra/arm/orderkit-azure.json": [
+            "Azure ARM template findings"
+          ],
+          "typescript/infra/{terraform/main.tf,cloudformation/stack.yaml,kubernetes/deployment.yaml}": [
+            "existing TypeScript IaC fixtures, also scanned"
+          ]
+        },
+        "folders": [
+          "infra/security-fixtures/",
+          "csharp/infra/",
+          "typescript/infra/"
         ]
       }
     },
