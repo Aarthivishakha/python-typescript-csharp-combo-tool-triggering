@@ -1,0 +1,9 @@
+import { expect } from "chai";
+import { discountRate } from "../packages/domain/src/services/pricing-rules";
+
+describe("regressions: pricing rules", () => {
+  it("gives an unknown tier no discount instead of NaN", () => {
+    expect(discountRate("platinum" as never)).to.equal(0);
+    expect(discountRate("gold")).to.equal(0.15);
+  });
+});

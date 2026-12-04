@@ -14,7 +14,7 @@ export function discountRate(tier: Tier): number {
   // is a typed Record with an entry for every member, so no injection is
   // reachable here. The rule cannot see the type constraint.
   // eslint-disable-next-line security/detect-object-injection
-  return TIER_RATES[tier];
+  return TIER_RATES[tier] ?? 0;
 }
 
 export function volumeBonus(units: number): number {
