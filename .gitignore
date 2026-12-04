@@ -13,3 +13,6 @@ obj/
 /csharp/reports/
 .vs/
 *.user
+__pycache__/
+*.pyc
+.pytest_cache/
