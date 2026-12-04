@@ -10,6 +10,7 @@ namespace OrderKit.Api
 
         public static QuoteResponseDto Quote(QuoteRequestDto request)
         {
+            if (request == null) throw new ArgumentNullException(nameof(request));
             var order = new Order(request.OrderId, request.CustomerTier);
             foreach (QuoteLineDto l in request.Lines)
             {
@@ -28,6 +29,7 @@ namespace OrderKit.Api
 
         public static List<QuoteResponseDto> Batch(IEnumerable<QuoteRequestDto> requests)
         {
+            if (requests == null) throw new ArgumentNullException(nameof(requests));
             var results = new List<QuoteResponseDto>();
             foreach (QuoteRequestDto r in requests) results.Add(Quote(r));
             return results;

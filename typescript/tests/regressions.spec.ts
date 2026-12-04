@@ -7,3 +7,12 @@ describe("regressions: pricing rules", () => {
     expect(discountRate("gold")).to.equal(0.15);
   });
 });
+
+import { round2 } from "../packages/domain/src/models/tax-table";
+
+describe("regressions: rounding", () => {
+  it("rounds negative amounts half away from zero", () => {
+    expect(round2(-1.005)).to.equal(-1.01);
+    expect(round2(1.005)).to.equal(1.01);
+  });
+});

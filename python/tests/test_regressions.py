@@ -6,3 +6,8 @@ from orderlab.services.pricing_rules import PricingRules
 
 def test_promo_code_ignores_surrounding_whitespace():
     assert PricingRules().promo_discount("  spring10 ") == 0.10
+
+
+def test_negative_discount_cap_is_rejected():
+    with pytest.raises(ValueError):
+        PricingRules(max_combined=-0.1)

@@ -17,6 +17,8 @@ class PricingRules(object):
     MAX_COMBINED = 0.20
 
     def __init__(self, max_combined: float = None) -> None:
+        if max_combined is not None and max_combined < 0:
+            raise ValueError("max_combined must be non-negative")
         self.max_combined = self.MAX_COMBINED if max_combined is None else max_combined
 
     def tier_discount(self, tier: str) -> float:
