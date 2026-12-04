@@ -16,3 +16,13 @@ describe("regressions: rounding", () => {
     expect(round2(1.005)).to.equal(1.01);
   });
 });
+
+import { volumeBonus } from "../packages/domain/src/services/pricing-rules";
+
+describe("regressions: volume bonus", () => {
+  it("rejects negative and non-finite unit counts", () => {
+    expect(() => volumeBonus(-1)).to.throw(RangeError);
+    expect(() => volumeBonus(Number.NaN)).to.throw(RangeError);
+    expect(volumeBonus(25)).to.equal(0.01);
+  });
+});

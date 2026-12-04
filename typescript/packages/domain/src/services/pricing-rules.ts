@@ -18,6 +18,9 @@ export function discountRate(tier: Tier): number {
 }
 
 export function volumeBonus(units: number): number {
+  if (!Number.isFinite(units) || units < 0) {
+    throw new RangeError("units must be a non-negative number");
+  }
   if (units >= 500) {
     return 0.05;
   }

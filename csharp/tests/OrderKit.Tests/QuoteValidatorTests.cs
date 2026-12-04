@@ -24,6 +24,13 @@ namespace OrderKit.Tests
         }
 
         [Test]
+        public void LineTotalThatOverflowsIsRejected()
+        {
+            List<string> problems = QuoteValidator.Validate(Request(2, long.MaxValue));
+            Assert.That(problems, Does.Contain("lines[0] total overflows"));
+        }
+
+        [Test]
         public void PositiveQuantityIsAccepted()
         {
             Assert.That(QuoteValidator.Validate(Request(2, 100L)), Is.Empty);

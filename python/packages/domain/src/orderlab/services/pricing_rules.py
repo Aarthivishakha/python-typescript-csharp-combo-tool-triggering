@@ -25,6 +25,8 @@ class PricingRules(object):
         return TIER_DISCOUNT.get(tier, 0.0)
 
     def volume_bonus(self, units: int) -> float:
+        if units < 0:
+            raise ValueError("units must be non-negative")
         if units >= 500:
             return 0.08
         if units >= 100:

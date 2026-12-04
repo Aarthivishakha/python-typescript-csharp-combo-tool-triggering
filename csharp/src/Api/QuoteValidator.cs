@@ -18,6 +18,7 @@ namespace OrderKit.Api
                 if (l == null || string.IsNullOrWhiteSpace(l.Sku)) problems.Add($"lines[{i}].sku is required");
                 if (l != null && l.Quantity <= 0) problems.Add($"lines[{i}].quantity must be > 0");
                 if (l != null && l.UnitCents < 0) problems.Add($"lines[{i}].unitCents must be >= 0");
+                if (l != null && l.Quantity > 0 && l.UnitCents > long.MaxValue / l.Quantity) problems.Add($"lines[{i}] total overflows");
             }
             return problems;
         }

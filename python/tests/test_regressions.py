@@ -11,3 +11,8 @@ def test_promo_code_ignores_surrounding_whitespace():
 def test_negative_discount_cap_is_rejected():
     with pytest.raises(ValueError):
         PricingRules(max_combined=-0.1)
+
+
+def test_volume_bonus_rejects_negative_units():
+    with pytest.raises(ValueError):
+        PricingRules().volume_bonus(-1)
