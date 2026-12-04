@@ -1,4 +1,6 @@
 {
+  "role": "sub-dataset",
+  "parentDataset": "../dataset.json",
   "branchId": "PY-146",
   "repository": "python-p312-145-149",
   "language": "Python",
@@ -62,7 +64,14 @@
       "urllib3==2.2.2": 12,
       "cryptography==42.0.0": 15,
       "paramiko==2.10.1": 4
-    }
+    },
+    "performance": [
+      "packages/domain/src/orderlab/perf/"
+    ],
+    "compliance": [
+      "compliance-fixtures/pii_logging.py"
+    ],
+    "integration": "services/gateway_service/src/gateway_service/pricing_client.py calls the C# API"
   },
   "toolsActiveDetail": [
     {

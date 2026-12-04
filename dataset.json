@@ -1,30 +1,35 @@
 {
-  "repository": "typescript-csharp-combo-tool-triggering",
-  "branch": "TS22_CS_V8",
-  "layout": "ONE project, two languages: a TypeScript client calls the C# ASP.NET Core 8 OrderKit API over REST",
+  "repository": "python-typescript-csharp-combo-tool-triggering",
+  "branch": "PY312_TS22_CS_V8",
+  "layout": "ONE project, three languages: TypeScript and Python clients call the C# ASP.NET Core 8 OrderKit API over REST",
   "role": "root dataset: covers both languages and the integration",
   "build": {
     "entry": "GNUmakefile",
     "build": "make build",
     "test": "make test",
-    "note": "GNU make reads GNUmakefile by default (make build, make test). It is not named Makefile on purpose: the platform treats a root Makefile as a separate build root (an extra analysis unit and extra tasks)."
+    "note": "GNU make reads GNUmakefile by default (make build, make test). It is not named Makefile on purpose: the platform treats a root Makefile as a separate build root (an extra analysis unit and extra tasks). Each language keeps one analysis unit (no per-language lockfile or Makefile boundaries beyond its own folder) so each tool runs once per language."
   },
   "ci": ".github/workflows/ci.yml",
   "integration": {
-    "direction": "TypeScript -> C#",
+    "direction": "TypeScript -> C# and Python -> C#",
     "transport": "HTTP, JSON",
     "routes": [
       "GET /health",
       "POST /quote",
       "POST /quote/batch"
     ],
-    "caller": "typescript/services/gateway-service/src/pricing-client.ts",
     "callee": "csharp/src/Api/Program.cs",
     "integrationTests": [
-      "integration/ts-to-csharp.test.ts"
+      "integration/ts-to-csharp.test.ts",
+      "integration/test_python_to_csharp.py"
     ],
     "contractTests": [
-      "typescript/tests/pricing-client.spec.ts"
+      "typescript/tests/pricing-client.spec.ts",
+      "python/tests/test_pricing_client.py"
+    ],
+    "callers": [
+      "typescript/services/gateway-service/src/pricing-client.ts",
+      "python/services/gateway_service/src/gateway_service/pricing_client.py"
     ]
   },
   "languages": {
@@ -38,35 +43,48 @@
       "targetFramework": "net8.0",
       "sdkPin": "8.0.130",
       "subDataset": "csharp/dataset.json"
+    },
+    "python": {
+      "folder": "python",
+      "version": "3.12",
+      "buildBackend": "setuptools 84.0.0",
+      "packageManager": "pip 26.2.1",
+      "subDataset": "python/dataset.json"
     }
   },
-  "note": "The platform's analysis does not read dataset.json; the per-language sub-datasets are read by the tool scripts.",
+  "note": "The platform's analysis does not read dataset.json; the per-language sub-datasets are read by the tool scripts. Branch bases: TypeScript TS_V22_ESBUILD_BUN_MICRO, C# CS_VNET8_SDKMSBUILD_CPM_MICRO_130_METRICS, Python PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS.",
   "expectedFindings": {
     "performance": {
       "folders": [
         "typescript/packages/domain/src/perf/",
-        "csharp/src/perf/"
+        "csharp/src/perf/",
+        "python/packages/domain/src/orderlab/perf/"
       ],
       "findings": {
         "nPlusOne": [
           "typescript/packages/domain/src/perf/n-plus-one.ts",
-          "csharp/src/perf/NPlusOne.cs"
+          "csharp/src/perf/NPlusOne.cs",
+          "python/packages/domain/src/orderlab/perf/n_plus_one.py"
         ],
         "nestedLoops(4 levels)": [
           "typescript/packages/domain/src/perf/nested-loops.ts",
-          "csharp/src/perf/LoopHotspots.cs (CountMatchingCells)"
+          "csharp/src/perf/LoopHotspots.cs (CountMatchingCells)",
+          "python/packages/domain/src/orderlab/perf/nested_loops.py"
         ],
         "allocationInLoop": [
           "typescript/packages/domain/src/perf/alloc-in-loop.ts",
-          "csharp/src/perf/LoopHotspots.cs (BuildReport)"
+          "csharp/src/perf/LoopHotspots.cs (BuildReport)",
+          "python/packages/domain/src/orderlab/perf/alloc_in_loop.py"
         ],
         "sharedStateWithoutLock": [
           "typescript/packages/domain/src/perf/race-condition.ts",
-          "csharp/src/perf/LoopHotspots.cs (RunWorkers)"
+          "csharp/src/perf/LoopHotspots.cs (RunWorkers)",
+          "python/packages/domain/src/orderlab/perf/race_condition.py"
         ],
         "highComplexity": [
           "typescript/packages/domain/src/perf/high-complexity.ts",
-          "csharp/src/perf/ShippingClassifier.cs"
+          "csharp/src/perf/ShippingClassifier.cs",
+          "python/packages/domain/src/orderlab/perf/high_complexity.py"
         ],
         "circularDependency": [
           [
@@ -76,6 +94,10 @@
           [
             "csharp/src/perf/CircularAlpha.cs",
             "csharp/src/perf/CircularBeta.cs"
+          ],
+          [
+            "python/packages/domain/src/orderlab/perf/circular_a.py",
+            "python/packages/domain/src/orderlab/perf/circular_b.py"
           ]
         ],
         "unusedImports": [
@@ -86,13 +108,18 @@
           "NPlusOne.cs",
           "LoopHotspots.cs",
           "ShippingClassifier.cs",
-          "CircularAlpha.cs"
+          "CircularAlpha.cs",
+          "n_plus_one.py (os, json)",
+          "nested_loops.py (sys)",
+          "alloc_in_loop.py (hashlib)",
+          "circular_a.py (itertools)"
         ]
       },
       "tests": {
         "typescript": "typescript/tests/perf-partial.spec.ts",
         "csharp": "csharp/tests/OrderKit.Tests/PerfPartialTests.cs",
-        "coverage": "partial: n-plus-one, nested-loops, high-complexity covered; alloc-in-loop, race-condition, circular-* not covered"
+        "coverage": "partial: n-plus-one, nested-loops, high-complexity covered; alloc-in-loop, race-condition, circular-* not covered (all three languages)",
+        "python": "python/tests/test_perf_partial.py"
       },
       "churn": "perf files changed in 3 follow-up commits after the initial add"
     },
@@ -154,12 +181,16 @@
           ],
           "typescript/infra/{terraform/main.tf,cloudformation/stack.yaml,kubernetes/deployment.yaml}": [
             "existing TypeScript IaC fixtures, also scanned"
+          ],
+          "infra/python/{terraform/orderlab-aws.tf,cloudformation/orderlab-aws.yaml,kubernetes/orderlab-api.yaml}": [
+            "existing Python IaC fixtures, also scanned"
           ]
         },
         "folders": [
           "infra/security-fixtures/",
           "csharp/infra/",
-          "typescript/infra/"
+          "typescript/infra/",
+          "infra/python/"
         ]
       }
     },
@@ -167,12 +198,14 @@
       "ferpaCoppa": {
         "folders": [
           "typescript/compliance-fixtures/",
-          "csharp/src/compliance-fixtures/"
+          "csharp/src/compliance-fixtures/",
+          "python/compliance-fixtures/"
         ],
         "data": "students.sample.json: 3 fake students (name, email, phone, date_of_birth, student_id, ssn 000-12-34xx)",
         "piiLogging": [
           "typescript/compliance-fixtures/pii-logging.ts (4 statements)",
-          "csharp/src/compliance-fixtures/PiiLogging.cs (4 statements)"
+          "csharp/src/compliance-fixtures/PiiLogging.cs (4 statements)",
+          "python/compliance-fixtures/pii_logging.py (4 statements)"
         ]
       }
     }
